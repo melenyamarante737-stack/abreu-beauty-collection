@@ -1,0 +1,33 @@
+name: Integración Continua - Abreu Beauty & Collection
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Dar permisos a Maven
+        run: chmod +x mvnw
+
+      - name: Compilar el proyecto
+        run: ./mvnw compile
+
+      - name: Ejecutar pruebas unitarias y de integración
+        run: ./mvnw test
+
+      - name: Mostrar resultados
+        run: echo "Flujo de integración continua ejecutado correctamente"
