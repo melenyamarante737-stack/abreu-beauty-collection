@@ -87,3 +87,5 @@ El frontend envía peticiones al backend (ej: *"dame la lista de productos"* o *
 Matrícula: 100075841
 Proyecto realizado para la asignatura Ingeniería de Software I
 Universidad Abierta Para Adultos — UAPA
+
+Proyecto Abreu Beauty & Collection – Versión en desarrollo
